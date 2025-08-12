@@ -32,6 +32,11 @@ async function run() {
 
     const chatCollection = client.db("allchat").collection("chats");
 
+    app.get("/allchats", async (req, res) => {
+      const result = await chatCollection.find().toArray();
+      res.send(result);
+    });
+
     app.post("/api/chat", async (req, res) => {
       const { userid, messages } = req.body;
 
